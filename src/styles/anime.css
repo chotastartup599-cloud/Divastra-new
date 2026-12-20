@@ -1,0 +1,15 @@
+.sig-pop { position: absolute; left: 50%; bottom: 22%; transform: translateX(-50%); text-align: center; --c: #fff; pointer-events: none; white-space: nowrap; }
+.sig-pop b { display: block; font-size: clamp(24px, 5vw, 54px); font-weight: 900; font-style: italic; letter-spacing: 0.14em; color: #fff; text-shadow: 0 0 18px var(--c), 0 0 4px var(--c), 0 3px 0 #000; }
+.sig-pop span { display: inline-block; margin-top: 2px; font-size: clamp(10px, 1.6vw, 16px); font-weight: 800; letter-spacing: 0.4em; color: var(--c); text-shadow: 0 2px 0 #000; }
+.sig-pop.go { animation: sigIn 1.2s cubic-bezier(0.2, 0.9, 0.2, 1) forwards; }
+@keyframes sigIn {
+  0% { opacity: 0; transform: translateX(-50%) scale(1.8) skewX(-12deg); filter: blur(6px); }
+  14% { opacity: 1; transform: translateX(-50%) scale(1) skewX(-6deg); filter: blur(0); }
+  80% { opacity: 1; transform: translateX(-50%) scale(1.03) skewX(-6deg); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-14px) scale(1.05) skewX(-6deg); }
+}
+
+.mega-hint { position: absolute; left: calc(env(safe-area-inset-left, 0px) + 12px); bottom: calc(env(safe-area-inset-bottom, 0px) + 52px); display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; letter-spacing: 1px; background: rgba(0, 0, 0, 0.55); border: 1px solid #555; border-radius: 8px; padding: 4px 8px; color: #888; }
+.mega-hint kbd { background: #222; border: 1px solid #666; border-radius: 4px; padding: 0 5px; color: #fff; }
+.mega-hint.ready { color: #c77dff; border-color: #c77dff; box-shadow: 0 0 10px rgba(199, 125, 255, 0.6); }
+body.touch-mode .mega-hint { display: none; }

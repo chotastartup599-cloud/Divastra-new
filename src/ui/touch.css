@@ -1,0 +1,101 @@
+.touch-root {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  touch-action: none;
+}
+
+.touch-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  pointer-events: auto;
+  touch-action: none;
+}
+.zone-move { left: 0; width: 42%; }
+.zone-look { right: 0; width: 58%; }
+
+/* floating joystick */
+.joy-base {
+  position: absolute;
+  width: calc(130px * var(--ts, 1));
+  height: calc(130px * var(--ts, 1));
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  border: 2px solid rgba(138, 255, 193, 0.45);
+  background: rgba(10, 30, 22, 0.35);
+  pointer-events: none;
+}
+.joy-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 46%;
+  height: 46%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(138, 255, 193, 0.55);
+  box-shadow: 0 0 14px rgba(61, 220, 132, 0.6);
+}
+
+/* action buttons */
+.touch-btn {
+  position: absolute;
+  pointer-events: auto;
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 2px solid rgba(138, 255, 193, 0.6);
+  background: rgba(10, 30, 22, 0.55);
+  color: #d0f5e4;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 1px;
+  box-shadow: 0 0 14px rgba(61, 220, 132, 0.25);
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden;
+}
+.touch-btn .lbl { position: relative; z-index: 2; pointer-events: none; }
+.touch-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background: conic-gradient(rgba(0, 0, 0, 0.62) calc(var(--cd, 0) * 360deg), transparent 0);
+}
+.touch-btn.down {
+  transform: scale(0.92);
+  filter: brightness(1.5);
+}
+
+.btn-attack   { border-color: #ff6b35; background: rgba(60, 20, 8, 0.55);  color: #ffd2c0; font-size: 18px; }
+.btn-shadow   { border-color: #9b5de5; background: rgba(30, 10, 55, 0.55); color: #e3d0ff; }
+.btn-teleport { border-color: #00e5ff; background: rgba(5, 40, 50, 0.55);  color: #c8f7ff; }
+.btn-jump     { border-color: #a8dadc; }
+.btn-special  { border-color: #ffe066; background: rgba(55, 45, 5, 0.55);  color: #fff2b0; }
+.btn-interact { border-color: #8affc1; }
+
+.touch-pause {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 10px);
+  right: calc(env(safe-area-inset-right, 0px) + 12px);
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  touch-action: none;
+  font-weight: 900;
+  font-size: 15px;
+  letter-spacing: 2px;
+  color: #d0f5e4;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(138, 255, 193, 0.45);
+}
